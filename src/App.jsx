@@ -32,7 +32,7 @@ export default function App() {
         </Routes>
       </main>
       <footer className="footer">
-        © {new Date().getFullYear()} RH Shakil — Built with React
+        © {new Date().getFullYear()} RH Shakil
         <br></br>
         <br></br>
       </footer>

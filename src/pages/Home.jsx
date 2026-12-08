@@ -1,11 +1,13 @@
 import React from 'react'
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 import "../CSS/Home.css"
 import '../index.css' 
 
 
 // 🖼️ Import Assets
-import photo from '../../public/./Me/Shakil.jpeg'
+import photo from '../../public/Me/Shakil-profile.jpg'
 import githubLogo from '../../public/github.png'
 import linkedinLogo from '../../public/linkedin.png'
 import gmailLogo from '../../public/gmail.png'
@@ -62,7 +64,7 @@ export default function Home() {
           >
             <motion.img
               src={photo}
-              alt="R"
+              alt="Rakibul Hasan Shakil"
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 1 }}
@@ -85,19 +87,24 @@ export default function Home() {
               transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
               className="home-name"
             >
-              RAKIBUL HASAN SHAKIL 
+              Rakibul Hasan Shakil
             </motion.span>
           </h1>
 
           {/* Typing Animated Text */}
           <p className="typing-effect">
-            Full-Stack Machine Larning Engineer | Researcher | Data Analyst
-            </p>
+            Full-Stack Machine Learning Engineer | Researcher | Data Analyst
+          </p>
+
+          <div className="home-cta">
+            <Link to="/projects" className="btn">View projects <ArrowRight size={16} /></Link>
+            <Link to="/contact" className="btn btn-ghost">Get in touch</Link>
+          </div>
 
           {/* Profession Tags */}
           <motion.div className="profession-tags">
             {professions.map((role, i) => (
-              <motion.div key={i} whileHover={{ scale: 1.05, background: 'linear-gradient(90deg,var(--accent),var(--accent-2))' }} transition={{ type: 'spring', stiffness: 200 }} className="profession-tag">
+              <motion.div key={i} className="profession-tag">
                 {role}
               </motion.div>
             ))}
@@ -110,7 +117,7 @@ export default function Home() {
               { label: '💼 Expertise', value: 'Machine Learning, Data Analysis' },
               { label: '📧 Contact', value: 'hasanshakilr@gmail.com' },
             ].map((info, i) => (
-              <motion.div key={i} whileHover={{ y: -4, scale: 1.05 }} transition={{ type: 'spring', stiffness: 250 }} className="info-card">
+              <motion.div key={i} whileHover={{ y: -4 }} transition={{ type: 'spring', stiffness: 250 }} className="info-card">
                 <strong>{info.label}</strong>
                 <p>{info.value}</p>
               </motion.div>
@@ -130,13 +137,13 @@ export default function Home() {
               title={item.title}
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.15, rotate: 5 }}
+              whileHover={{ y: -4 }}
               transition={{ type: 'spring', stiffness: 250 }}
+              className="quick-link"
             >
               <motion.img
                 src={item.img}
                 alt={item.title}
-                whileHover={{ filter: 'drop-shadow(0 0 15px var(--accent)) brightness(1.2)' }}
                 className="quick-link-img"
               />
             </motion.a>
