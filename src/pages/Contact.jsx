@@ -63,7 +63,8 @@ export default function Contact() {
         },
         (error) => {
           console.error("FAILED...", error);
-          setStatus("❌ Failed to send. Try again later.");
+          const reason = error?.text || error?.message || "unknown error";
+          setStatus(`❌ Failed to send (${error?.status ?? "?"}: ${reason}). Try again later.`);
         }
       );
   };
